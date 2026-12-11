@@ -28,8 +28,8 @@ calculate_results() {
     # Calculate averages
     if (( total_processes > 0 ))
     then
-        average_waiting_time=$(echo "scale=2; $total_waiting_time / $total_processes" | bc)
+        average_waiting_time=$(awk "BEGIN {printf \"%.2f\", $total_waiting_time / $total_processes}")
 
-        average_turnaround_time=$(echo "scale=2; $total_turnaround_time / $total_processes" | bc)
+        average_turnaround_time=$(awk "BEGIN {printf \"%.2f\", $total_turnaround_time / $total_processes}")
     fi
 }
