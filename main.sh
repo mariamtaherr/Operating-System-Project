@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 # Load all project modules
@@ -16,7 +17,8 @@ input_processes
 run_cpu_simulation || exit 1
 
 # Calculate scheduling results
-calculate_results
+calculate_results || exit 1
 
 # Display final results
 display_results
+

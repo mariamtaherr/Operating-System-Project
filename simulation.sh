@@ -1,5 +1,6 @@
 
 #!/bin/bash
+
 current_time=0
 selected_process_index=-1
 
@@ -12,8 +13,14 @@ run_cpu_simulation() {
 
     local total_processes=${#process_ids[@]}
 
+    if (( total_processes == 0 )); then
+        echo "Error: No processes to simulate."
+        return 1
+    fi
+
     local completed_count=0
 
+    local i
     local j
     local next_arrival
     local start_time
@@ -21,11 +28,24 @@ run_cpu_simulation() {
     local index
 
     current_time=0
+    selected_process_index=-1
     completion_times=()
 
     execution_processes=()
     execution_start_times=()
     execution_end_times=()
+
+    process_status=()
+
+    for (( i=0; i<total_processes; i++ )); do
+
+        if (( arrival_times[i] == 0 )); then
+            process_status[i]="ready"
+        else
+            process_status[i]="not_arrived"
+        fi
+
+    done
 
     while (( completed_count < total_processes )); do
 

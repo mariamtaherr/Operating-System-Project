@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 # Check if a value is a non-negative integer
@@ -18,6 +19,7 @@ input_is_integer() {
 # Check whether a PID already exists
 input_pid_exists() {
     local new_pid="$1"
+    local existing_pid
 
     for existing_pid in "${process_ids[@]}"; do
         if [[ "$existing_pid" == "$new_pid" ]]; then
@@ -43,6 +45,7 @@ input_processes() {
     local at
     local bt
     local priority
+    local i
 
     echo "================================="
     echo "       CPU Scheduling Input"
@@ -71,6 +74,9 @@ input_processes() {
 
             if [[ -z "$pid" ]]; then
                 echo "PID cannot be empty!"
+
+            elif [[ "$pid" == "IDLE" ]]; then
+                echo "IDLE is a reserved PID. Choose another ID."
 
             elif input_pid_exists "$pid"; then
                 echo "This PID already exists! Enter a unique PID."
@@ -106,10 +112,10 @@ input_processes() {
         while true; do
             read -r -p "Enter Priority: " priority
 
-            if input_is_integer "$priority"; then
+            if input_is_non_negative_integer "$priority"; then
                 break
             else
-                echo "Invalid Priority! Enter an integer."
+                echo "Invalid Priority! Enter a non-negative integer."
             fi
         done
 
@@ -135,3 +141,4 @@ input_processes() {
     echo "All processes entered successfully!"
     echo "================================="
 }
+

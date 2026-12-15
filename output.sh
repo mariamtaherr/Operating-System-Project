@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 
 # Display the CPU Scheduling simulation results.
@@ -39,7 +40,7 @@ display_results() {
         echo
     fi
 
-     # 2. Gantt Chart / Timeline
+    # 2. Gantt Chart / Timeline
     echo
     echo "2) GANTT CHART"
     echo "--------------"
@@ -47,7 +48,6 @@ display_results() {
     if (( total_segments == 0 )); then
         echo "No timeline data available."
     else
-        local box_width=12
 
         # Print top border
         printf "  "
@@ -136,11 +136,12 @@ display_results() {
     echo "------------------"
 
     printf "Average Turnaround Time (TAT): %s\n" \
-        "${average_turnaround_time:-0}"
+        "${average_turnaround_time:-N/A}"
 
     printf "Average Waiting Time (WT):     %s\n" \
-        "${average_waiting_time:-0}"
+        "${average_waiting_time:-N/A}"
 
     echo
     echo "============================================================"
 }
+

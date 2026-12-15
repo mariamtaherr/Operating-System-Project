@@ -30,14 +30,3 @@ select_priority() {
     (( ${#CANDIDATES[@]} > 0 ))
 }
 
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-    priorities=(3 1 1 -2)
-    process_status=(ready ready ready not_arrived)
-    select_priority && echo "candidates: ${CANDIDATES[*]}"     
-
-    process_status=(ready finished finished ready)
-    select_priority && echo "candidates: ${CANDIDATES[*]}"     
-
-    process_status=(finished finished finished not_arrived)
-    select_priority || echo "CPU idle"
-fi
